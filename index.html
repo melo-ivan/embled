@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Editor Embutido — SPCK + Fallback</title>
+  <link rel="stylesheet" href="styles.css">
+  <!-- CodeMirror (fallback editor) from CDN -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/codemirror.min.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/codemirror.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/mode/javascript/javascript.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/mode/xml/xml.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/mode/css/css.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/mode/htmlmixed/htmlmixed.min.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <h1>Laboratório de Código — SPCK Embutido</h1>
+      <p class="subtitle">Edite e teste códigos sem sair da página. SPCK embed + fallback local para execução rápida.</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="panel">
+      <h2>SPCK Embed (preferencial)</h2>
+      <p class="muted">Se o serviço SPCK estiver disponível, este embed permitirá editar e executar projetos dentro da página.</p>
+      <div class="embed-wrap">
+        <!-- SPCK embed iframe (external). Se não funcionar, use o editor local abaixo -->
+        <iframe id="spck-frame" src="https://embed.spck.io/" title="SPCK Embed" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" sandbox="allow-scripts allow-same-origin allow-forms" loading="lazy"></iframe>
+      </div>
+      <div class="note">Caso o embed externo esteja bloqueado, use o editor local abaixo.</div>
+    </section>
+
+    <section class="panel">
+      <h2>Editor Local — Fallback (HTML / CSS / JS)</h2>
+      <div class="editor-grid">
+        <div class="editor-column">
+          <label>HTML</label>
+          <textarea id="html-code">&lt;!doctype html&gt;
+&lt;html&gt;
+  &lt;head&gt;&lt;meta charset="utf-8"&gt;&lt;title&gt;Mini Preview&lt;/title&gt;&lt;/head&gt;
+  &lt;body&gt;
+    &lt;h1&gt;Olá, mundo!&lt;/h1&gt;
+    &lt;p&gt;Edite este código e clique em Executar.&lt;/p&gt;
+  &lt;/body&gt;
+&lt;/html&gt;</textarea>
+        </div>
+        <div class="editor-column">
+          <label>CSS</label>
+          <textarea id="css-code">body { font-family: Inter, system-ui, sans-serif; padding: 1rem; color: #222; background: #fff; }</textarea>
+        </div>
+        <div class="editor-column">
+          <label>JS</label>
+          <textarea id="js-code">console.log('Olá do JS!');</textarea>
+        </div>
+      </div>
+
+      <div class="editor-actions">
+        <button id="run-btn" class="btn primary">Executar</button>
+        <button id="reset-btn" class="btn">Reset</button>
+        <label class="switch">
+          <input type="checkbox" id="auto-run">
+          <span class="switch-slider"></span>
+        </label>
+        <small class="muted">Auto-executar</small>
+      </div>
+
+      <div class="preview-wrap">
+        <iframe id="preview" title="Preview" sandbox="allow-scripts allow-same-origin"></iframe>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© <span id="year"></span> — Ambiente de prática</p>
+      <p class="muted">Feito para aulas e experimentos — Professores e alunos.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

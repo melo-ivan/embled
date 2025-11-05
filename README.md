@@ -1,1 +1,1 @@
-# embled
+# SPCK Embed + Fallback Editor\n\nProjeto de exemplo com SPCK embutido (iframe) e editor local de fallback usando CodeMirror.\n\nAbra `index.html` no navegador.\n
